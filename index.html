@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emer O’Connor</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="Emer O’Connor: engineer and designer from Cork, Ireland."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Orbitron:wght@800&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="stage hero" aria-labelledby="hero-title">
+        <!-- Starry sky drawn in SVG (stars added by the script below), so no image download. -->
+        <svg class="sky" viewBox="0 0 1728 1011" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <filter id="sky-grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.45" />
+            </filter>
+            <filter id="sky-mottle" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.004" numOctaves="2" seed="8" />
+              <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.66  0 0 0 0 0.82  1 0 0 0 -0.45" />
+            </filter>
+            <filter id="sky-glow" x="-200%" y="-200%" width="500%" height="500%">
+              <feGaussianBlur stdDeviation="4" result="b" /><feGaussianBlur stdDeviation="16" result="halo" />
+              <feMerge><feMergeNode in="halo" /><feMergeNode in="halo" /><feMergeNode in="halo" /><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <filter id="sky-haze" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.2" result="b" />
+              <feGaussianBlur stdDeviation="9" result="w" />
+              <feMerge><feMergeNode in="w" /><feMergeNode in="b" /></feMerge>
+            </filter>
+            <radialGradient id="sky-halo">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.85" />
+              <stop offset="0.25" stop-color="#fff" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="sky-trail" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0.75" />
+            </linearGradient>
+          </defs>
+          <rect width="1728" height="1011" filter="url(#sky-mottle)" />
+          <g id="sky-glitter" filter="url(#sky-haze)"></g>
+          <g id="sky-stars"></g>
+          <rect width="1728" height="1011" filter="url(#sky-grain)" opacity="0.6" />
+        </svg>
+        <script>
+          (() => {
+            let s = 5;
+            const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+            const star = "M0-1Q.12-.12 1 0Q.12 .12 0 1Q-.12 .12-1 0Q-.12-.12 0-1Z";
+            let out = "", glitter = "";
+            // Falling stars: hand-placed so they spread evenly across the hero.
+            for (const [x, y] of [[260, 230], [560, 520], [1160, 130], [1190, 650], [1270, 380], [1500, 220], [1330, 860], [110, 600], [380, 930], [1020, 900]]) {
+              {
+                const k = 9 + r() * 7, len = 90 + r() * 160;
+                out += `<rect x="${(x - 1.5).toFixed(1)}" y="${(y - len).toFixed(1)}" width="3" height="${len.toFixed(1)}" fill="url(#sky-trail)" filter="url(#sky-glow)" opacity="0.8"/>`;
+                out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(k * 4.5).toFixed(1)}" fill="url(#sky-halo)"/>`;
+                out += `<path d="${star}" fill="#fff" filter="url(#sky-glow)" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(1)} ${(k * 1.25).toFixed(1)})"/>`;
+              }
+            }
+            // Glitter clusters.
+            for (const [cx, cy] of [[150, 130], [90, 520], [330, 380], [230, 860], [470, 640], [640, 780], [1130, 230], [1560, 640], [1420, 90]]) {
+              for (let i = 0; i < 90; i++) {
+                const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 85;
+                glitter += `<circle cx="${(cx + Math.cos(a) * d).toFixed(1)}" cy="${(cy + Math.sin(a) * d * 0.85).toFixed(1)}" r="${(0.8 + r() * r() * 3.2).toFixed(1)}" fill="#fff" opacity="${(0.55 + r() * 0.45).toFixed(2)}"/>`;
+              }
+            }
+            document.getElementById("sky-stars").innerHTML = out;
+            document.getElementById("sky-glitter").innerHTML = glitter;
+          })();
+        </script>
+        <div class="canvas">
+          <h1 id="hero-title" class="sr-only">hi, i’m emer</h1>
+          <img
+            class="abs"
+            style="--x: 505; --y: 126; --w: 697; --h: 885"
+            src="assets/hair.webp"
+            srcset="assets/hair-700.webp 700w, assets/hair.webp 1394w"
+            sizes="(max-width: 760px) 78vw, 41vw"
+            decoding="async"
+            alt="Emer from behind, with “hi, i’m emer” and a star lightened into her hair"
+            fetchpriority="high"
+          />
+
+          <ul class="hero-clips" aria-label="About me">
+            <li class="abs clip" style="--x: 696.5; --y: 266.9; --w: 134.7; --h: 67">
+              <img src="assets/clip-ise.webp" alt="" /><span class="sr-only">ISE student</span>
+            </li>
+            <li class="abs clip" style="--x: 839.3; --y: 356; --w: 165.5; --h: 58.3">
+              <img src="assets/clip-stripe.webp" alt="" /><span class="sr-only">Stripe intern</span>
+            </li>
+            <li class="abs clip" style="--x: 744.1; --y: 453.4; --w: 172.6; --h: 77.6">
+              <img src="assets/clip-aws.webp" alt="" /><span class="sr-only">AWS intern</span>
+            </li>
+            <li class="abs clip" style="--x: 670; --y: 566; --w: 131; --h: 65">
+              <img src="assets/clip-hackeurope.webp" alt="" /><span class="sr-only">HackEurope co-founder</span>
+            </li>
+          </ul>
+
+          <!-- Labels follow the elliptical text paths from the Figma file. -->
+          <svg class="clip-labels" viewBox="0 0 1728 1011" aria-hidden="true">
+            <defs>
+              <path id="arc-ise" d="M0 70.82A178.63 70.82 0 0 1 357.26 70.82A178.63 70.82 0 0 1 0 70.82" />
+              <path id="arc-stripe" d="M0 33.29A80.33 33.29 0 0 1 160.66 33.29A80.33 33.29 0 0 1 0 33.29" />
+              <path id="arc-aws" d="M0 34A62.5 34 0 0 1 125 34A62.5 34 0 0 1 0 34" />
+              <path id="arc-hack" d="M0 33.29A80.33 33.29 0 0 1 160.66 33.29A80.33 33.29 0 0 1 0 33.29" />
+            </defs>
+            <g transform="translate(625.56 263.56) translate(13.6 13.59)">
+              <text><textPath href="#arc-ise" startOffset="13.4%">ISE student</textPath></text>
+            </g>
+            <g transform="translate(825.86 326.86) matrix(0.99228 -0.12398 0.12398 0.99228 15.196 35.091)">
+              <text><textPath href="#arc-stripe" startOffset="23.93%">stripe intern</textPath></text>
+            </g>
+            <g transform="translate(743.39 453.41) translate(13.61 15.59)">
+              <text><textPath href="#arc-aws" startOffset="12.6%">aws intern</textPath></text>
+            </g>
+            <g transform="translate(637.21 541.68) matrix(0.99873 -0.05041 0.05041 0.99873 14.289 22.359)">
+              <text><textPath href="#arc-hack" startOffset="3.6%">hackeurope co-founder</textPath></text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stage journal" aria-label="About Emer">
+        <div class="canvas">
+          <div class="spread-page spread-left" style="--x: 271; --y: 176; --w: 596; --h: 766">
+            <img
+              class="abs"
+              style="--x: 95; --y: 0; --w: 501; --h: 766"
+              src="assets/journal-left.webp"
+              srcset="assets/journal-left-500.webp 500w, assets/journal-left.webp 1002w"
+              sizes="(max-width: 760px) 66vw, 29vw"
+              alt=""
+            />
+            <img
+              class="abs"
+              style="--x: 0; --y: 227; --w: 140; --h: 129"
+              src="assets/sticker-flower.webp"
+              alt=""
+            />
+            <figure class="abs polaroid" style="--x: 259.2; --y: 252; --w: 205.6; --h: 262.3; margin: 0">
+              <div class="abs polaroid-photo" style="--x: 16.2; --y: 15; --w: 172.1; --h: 186">
+                <img class="photo" src="assets/profile.webp" alt="Emer smiling in a fluffy coat" />
+              </div>
+              <figcaption>
+                <p class="polaroid-name">Emer O’Connor</p>
+                <p class="polaroid-role">engineer | designer</p>
+              </figcaption>
+              <img
+                class="abs"
+                style="--x: 162.9; --y: 154; --w: 42.7; --h: 41.6"
+                src="assets/star-sticker.webp"
+                alt=""
+              />
+            </figure>
+          </div>
+
+          <div class="spread-page spread-right" style="--x: 867; --y: 176; --w: 495; --h: 766">
+            <img
+              class="abs"
+              style="--x: 0; --y: 0; --w: 495; --h: 766"
+              src="assets/journal-right.webp"
+              srcset="assets/journal-right-500.webp 500w, assets/journal-right.webp 990w"
+              sizes="(max-width: 760px) 66vw, 29vw"
+              alt=""
+            />
+            <div class="abs page-text bio" style="--x: 84; --y: 115; --w: 313; --h: 185">
+              <p>I’m an engineer/ designer from Cork, Ireland.</p>
+              <p>Currently studying Immersive Software Engineering @ UL.</p>
+              <p>I’ve been a SWE intern at Stripe and AWS.</p>
+              <p>I co-founded HackEurope, and was head of design for the first edition</p>
+            </div>
+
+            <div class="abs page-text" style="--x: 84; --y: 345; --w: 307; --h: 68">
+              <h2>hobbies</h2>
+              <p class="hobby-list" style="margin-top: calc(12 * var(--u))">
+                sewing, crochet, journaling, reading
+              </p>
+            </div>
+
+            <div class="abs page-text" style="--x: 84; --y: 458; --w: 328; --h: 192">
+              <h2>fav books</h2>
+              <ul class="books">
+                <li class="abs" style="--x: 0; --y: 52.7; --w: 91; --h: 138.5">
+                  <img src="assets/book-emma.webp" alt="Emma by Jane Austen" />
+                </li>
+                <li class="abs" style="--x: 116; --y: 52; --w: 94; --h: 140">
+                  <img src="assets/book-little-women.webp" alt="Little Women by Louisa May Alcott" />
+                </li>
+                <li class="abs" style="--x: 235; --y: 52; --w: 93; --h: 140">
+                  <img
+                    src="assets/book-hitchhikers.webp"
+                    alt="The Hitchhiker’s Guide to the Galaxy by Douglas Adams"
+                  />
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="stage footer">
+      <div class="canvas">
+        <p class="abs wordmark" style="--x: 108; --y: 91; --w: 1027; --h: 452">emer</p>
+        <p class="abs pronounce" style="--x: 126; --y: 467; --w: 194; --h: 50">(EE-mur)</p>
+
+        <ul class="abs socials" aria-label="Social links">
+          <li class="abs" style="--x: 113.9; --y: 0; --w: 110.1; --h: 109.5">
+            <a class="keycap abs" style="--x: 0; --y: 0; --w: 110.1; --h: 109.5" href="https://www.linkedin.com/in/emeroconnor333" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <img src="assets/keycap.webp" alt="" />
+              <img class="keycap-icon" style="--ix: 28.7; --iy: 28; --is: 53.5" src="assets/linkedin.svg" alt="" />
+            </a>
+          </li>
+          <li class="abs" style="--x: 0; --y: 113.3; --w: 110.1; --h: 109.5">
+            <a class="keycap abs" style="--x: 0; --y: 0; --w: 110.1; --h: 109.5" href="https://github.com/emeroconnor333" target="_blank" rel="noopener" aria-label="GitHub">
+              <img src="assets/keycap.webp" alt="" />
+              <img class="keycap-icon" style="--ix: 26.1; --iy: 24.8; --is: 53.5" src="assets/github.svg" alt="" />
+            </a>
+          </li>
+          <li class="abs" style="--x: 113.9; --y: 113.3; --w: 110.1; --h: 109.5">
+            <a class="keycap abs" style="--x: 0; --y: 0; --w: 110.1; --h: 109.5" href="https://x.com/emeroconnor333" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <img src="assets/keycap.webp" alt="" />
+              <img class="keycap-icon" style="--ix: 31.2; --iy: 30.6; --is: 47.7" src="assets/x.svg" alt="" />
+            </a>
+          </li>
+          <li class="abs" style="--x: 227.9; --y: 113.3; --w: 110.1; --h: 109.5">
+            <a class="keycap abs" style="--x: 0; --y: 0; --w: 110.1; --h: 109.5" href="https://www.tiktok.com/@emeroconn" target="_blank" rel="noopener" aria-label="TikTok">
+              <img src="assets/keycap.webp" alt="" />
+              <img class="keycap-icon" style="--ix: 28.6; --iy: 24.8; --is: 53.5" src="assets/tiktok.svg" alt="" />
+            </a>
+          </li>
+        </ul>
+
+        <p class="credit">made with ♡ using <a href="https://hoplite.com" target="_blank" rel="noopener"><img class="credit-logo" src="assets/hoplite-logo.svg" alt="hoplite" width="168" height="85" /></a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,395 @@
+/*
+  Every section is a "stage" laid out in the Figma frame's own pixel units.
+  --u is one design pixel, derived from the stage width with container query
+  units, so the whole composition scales with the viewport. Elements take
+  their Figma position/size via --x, --y, --w, --h.
+*/
+:root {
+  --pink: #f3c3c3;
+  --rose: #ea6677;
+  --cream: #fff5e8;
+  --sky: #9ebafe;
+  --ink: #000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Star cursor everywhere, including links; hotspot is the star's top point. */
+*,
+*::before,
+*::after {
+  cursor: url("assets/star-cursor.svg") 16 2, auto;
+}
+
+:root:has(.bf-page),
+.bf-page,
+.bf-page * {
+  cursor: url("assets/heart-cursor.svg") 18 10, auto;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.stage {
+  container-type: inline-size;
+  overflow: hidden;
+  position: relative;
+}
+
+.canvas {
+  --u: calc(100cqw / var(--design-w, 1728));
+  position: relative;
+  width: calc(1728 * var(--u));
+  height: calc(var(--canvas-h) * var(--u));
+}
+
+.abs {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.abs > img:not([class]) {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: #aac2df;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero .canvas {
+  --canvas-h: 1011;
+}
+
+.clip {
+  transform-origin: 50% 50%;
+  transition: transform 0.25s ease;
+}
+
+.hero-clips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clip:hover {
+  transform: rotate(-3deg);
+}
+
+.clip-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.clip-labels text {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  fill: #fff;
+}
+
+/* ---------- Journal ---------- */
+
+.journal .canvas {
+  --canvas-h: 1117;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pink) 0 calc(63 * var(--u)),
+    var(--cream) calc(63 * var(--u)) calc(126 * var(--u))
+  );
+}
+
+.spread-page {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.polaroid {
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 calc(4.62 * var(--u)) calc(4.62 * var(--u)) rgb(0 0 0 / 25%);
+  font-family: "Special Elite", "Courier New", monospace;
+  text-align: center;
+}
+
+.polaroid-photo {
+  background: #e4e2e2;
+  overflow: hidden;
+}
+
+.polaroid-photo img {
+  position: absolute;
+  left: calc(-46.3 * var(--u));
+  top: 0;
+  width: calc(322.9 * var(--u));
+  height: calc(215.3 * var(--u));
+}
+
+.polaroid-name,
+.polaroid-role {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  line-height: 1;
+}
+
+.polaroid-name {
+  top: calc(212.6 * var(--u));
+  font-size: calc(20.8 * var(--u));
+}
+
+.polaroid-role {
+  top: calc(233.4 * var(--u));
+  font-size: calc(13.86 * var(--u));
+}
+
+.page-text {
+  font-family: "Special Elite", "Courier New", monospace;
+  text-align: center;
+}
+
+.page-text p {
+  margin: 0;
+}
+
+.bio p {
+  font-size: calc(16 * var(--u));
+  line-height: calc(16 * var(--u));
+}
+
+.bio p + p {
+  margin-top: calc(16 * var(--u));
+}
+
+.page-text h2 {
+  margin: 0;
+  font-weight: 400;
+  color: var(--rose);
+  font-size: calc(40 * var(--u));
+  line-height: calc(40 * var(--u));
+  white-space: nowrap;
+}
+
+.hobby-list {
+  font-size: calc(16 * var(--u));
+  line-height: calc(16 * var(--u));
+  white-space: nowrap;
+}
+
+.books {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: var(--cream);
+}
+
+.footer .canvas {
+  --canvas-h: 558.5;
+}
+
+.wordmark,
+.pronounce {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.wordmark {
+  font-size: calc(360.83 * var(--u));
+  line-height: calc(452.48 * var(--u));
+}
+
+.pronounce {
+  font-size: calc(40.07 * var(--u));
+  line-height: calc(50.25 * var(--u));
+}
+
+.socials {
+  --x: 1233;
+  --y: 233;
+  --w: 338;
+  --h: 222.8;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.keycap {
+  display: block;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.keycap:hover {
+  transform: translateY(calc(3 * var(--u)));
+  filter: brightness(0.97);
+}
+
+.keycap:active {
+  transform: translateY(calc(6 * var(--u)));
+  filter: brightness(0.92);
+}
+
+.keycap:focus-visible {
+  outline: calc(3 * var(--u)) solid var(--rose);
+  outline-offset: calc(2 * var(--u));
+  border-radius: calc(18 * var(--u));
+}
+
+.keycap-icon {
+  position: absolute;
+  left: calc(var(--ix) * var(--u));
+  top: calc(var(--iy) * var(--u));
+  width: calc(var(--is) * var(--u));
+  height: calc(var(--is) * var(--u));
+}
+
+/* ---------- /bf ---------- */
+
+.bf .canvas {
+  --canvas-h: 1117;
+}
+
+.bf-caption {
+  margin: 0;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: calc(32 * var(--u));
+  line-height: calc(32 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.credit {
+  position: absolute;
+  right: calc(56 * var(--u));
+  bottom: calc(28 * var(--u));
+  margin: 0;
+  font-family: "Special Elite", monospace;
+  font-size: max(11px, calc(20 * var(--u)));
+  color: var(--ink);
+}
+
+.credit a {
+  display: inline-block;
+  vertical-align: middle;
+  /* Larger hit area without shifting the logo. */
+  padding: 8px;
+  margin: -8px;
+}
+
+.credit-logo {
+  display: block;
+  height: 1em;
+  width: auto;
+}
+
+.credit a:hover .credit-logo,
+.credit a:focus-visible .credit-logo {
+  opacity: 0.7;
+}
+
+/* ---------- Small screens: crop and reflow the stages ---------- */
+
+@media (max-width: 760px) {
+  /* Hero: zoom into the hair, the 900px-wide middle of the frame. */
+  .hero .canvas {
+    --design-w: 900;
+    margin-left: calc(-414 * var(--u));
+  }
+
+  /* Journal: stack the two pages of the notebook. */
+  .journal .canvas {
+    --design-w: 760;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(60 * var(--u)) 0;
+  }
+
+  .journal .spread-page {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: none;
+  }
+
+  /* Keep the two pages' paper edges lined up; the left group carries the
+     binder clip hanging off its left side. */
+  .journal .spread-left {
+    transform: translateX(calc(-47.5 * var(--u)));
+  }
+
+  .bf .canvas {
+    --design-w: 700;
+    margin-left: calc(-514 * var(--u));
+  }
+
+  /* Give the credit its own line below the keycaps. */
+  .footer {
+    padding-bottom: 18px;
+  }
+
+  .credit {
+    bottom: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

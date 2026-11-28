@@ -1,0 +1,18 @@
+<svg width="40" height="36" viewBox="0 0 178 158" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#heart_blur)">
+<path transform="translate(0 8)" d="M80 122C34 90 10 64 21 37C31 13 64 11 80 37C96 11 129 13 139 37C150 64 126 90 80 122Z" fill="#EA6677"/>
+</g>
+<defs>
+<filter id="heart_blur" x="0" y="0" width="178" height="158" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="5" dy="8"/>
+<feGaussianBlur stdDeviation="7.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+<feGaussianBlur stdDeviation="5" result="effect2_foregroundBlur"/>
+</filter>
+</defs>
+</svg>
